@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Text To SQL Generator</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Text To SQL Generator</h1>
+
+    <form method="POST">
+
+        <textarea
+            name="text"
+            placeholder="Enter text here..."
+            required></textarea>
+
+        <br>
+
+        <button type="submit">
+            Generate SQL
+        </button>
+
+    </form>
+
+    {% if sql_query %}
+
+    <h2>Generated Query</h2>
+
+    <pre>{{ sql_query }}</pre>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
